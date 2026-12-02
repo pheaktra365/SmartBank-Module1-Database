@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartBank Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SmartBank home">
+        <span class="brand-mark">S</span>
+        <span>SmartBank</span>
+      </a>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">⌂</span><span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <span class="nav-icon">▣</span><span>Accounts</span>
+        </button>
+        <button class="nav-item" data-view="transfers">
+          <span class="nav-icon">⇄</span><span>Transfers</span>
+        </button>
+        <button class="nav-item" data-view="loans">
+          <span class="nav-icon">◫</span><span>Loans</span>
+        </button>
+      </nav>
+
+      <div class="profile">
+        <div class="avatar">DK</div>
+        <div>
+          <strong>Dara Kim</strong>
+          <small>Personal account</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Tuesday, 2 December</p>
+          <h1 id="pageTitle">Good morning, Dara</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">♢</button>
+          <button class="primary-button" id="transferButton">+ New transfer</button>
+        </div>
+      </header>
+
+      <section class="balance-grid">
+        <article class="balance-card primary-card">
+          <div class="card-heading">
+            <span>Total balance</span>
+            <button class="more-button" aria-label="More options">•••</button>
+          </div>
+          <div class="balance">$24,560.80</div>
+          <div class="balance-change"><span>↗ 8.4%</span> from last month</div>
+          <div class="card-meta">
+            <div><small>Income</small><strong>$8,420</strong></div>
+            <div><small>Expenses</small><strong>$3,180</strong></div>
+          </div>
+        </article>
+
+        <article class="balance-card">
+          <div class="card-heading">
+            <span>Checking account</span>
+            <span class="status">Active</span>
+          </div>
+          <div class="account-number">•••• 4821</div>
+          <div class="account-balance">$18,420.50</div>
+          <div class="mini-chart" aria-label="Account activity chart">
+            <i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i>
+            <i style="height:68%"></i><i style="height:55%"></i><i style="height:82%"></i>
+            <i style="height:74%"></i><i style="height:92%"></i>
+          </div>
+        </article>
+
+        <article class="balance-card">
+          <div class="card-heading">
+            <span>Savings account</span>
+            <span class="status">Active</span>
+          </div>
+          <div class="account-number">•••• 7316</div>
+          <div class="account-balance">$6,140.30</div>
+          <div class="progress-label"><span>Annual goal</span><strong>61%</strong></div>
+          <div class="progress"><span></span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel transactions-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Recent activity</p>
+              <h2>Transactions</h2>
+            </div>
+            <button class="text-button">View all</button>
+          </div>
+          <div class="transaction-list" id="transactionList"></div>
+        </article>
+
+        <article class="panel spending-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">December</p>
+              <h2>Spending</h2>
+            </div>
+            <button class="more-button dark" aria-label="More options">•••</button>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut"><div><strong>$3,180</strong><small>of $5,000</small></div></div>
+          </div>
+          <div class="categories">
+            <div><span class="dot shopping"></span><span>Shopping</span><strong>$1,240</strong></div>
+            <div><span class="dot bills"></span><span>Bills</span><strong>$920</strong></div>
+            <div><span class="dot food"></span><span>Food</span><strong>$680</strong></div>
+            <div><span class="dot other"></span><span>Other</span><strong>$340</strong></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+          <h2 id="modalTitle">New transfer</h2>
+          <button class="more-button dark" id="closeModal" aria-label="Close">×</button>
+        </div>
+        <form id="transferForm">
+          <label>Recipient<input name="recipient" placeholder="Name or account number" required /></label>
+          <label>Amount<input name="amount" type="number" min="1" step="0.01" placeholder="$0.00" required /></label>
+          <label>Note<input name="note" placeholder="Optional note" /></label>
+          <button class="primary-button submit-button" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
